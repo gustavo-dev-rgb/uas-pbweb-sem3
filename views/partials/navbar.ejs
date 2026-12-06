@@ -1,0 +1,19 @@
+<nav class="navbar navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="/dashboard">🗂️ Mini Trello</a>
+    <div class="d-flex align-items-center text-white">
+      <span class="me-3">
+        <%= user.name %>
+        <span
+          class="badge <%= user.role === 'pm' ? 'bg-danger' : 'bg-info text-dark' %>"
+          ><%= user.role === 'pm' ? 'Project Manager' : 'Anggota' %></span
+        >
+      </span>
+      <form action="/logout" method="POST" class="m-0">
+        <button type="submit" class="btn btn-sm btn-outline-light">
+          Logout
+        </button>
+      </form>
+    </div>
+  </div>
+</nav>

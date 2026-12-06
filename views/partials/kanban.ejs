@@ -1,0 +1,47 @@
+<%
+    const columns = [
+        { key: 'todo', title: '📝 To Do', header: 'bg-secondary text-white' },
+        { key: 'in_progress', title: '🚧 In Progress', header: 'bg-warning text-dark' },
+        { key: 'done', title: '✅ Done', header: 'bg-success text-white' }
+    ];
+%>
+<div class="row">
+<% columns.forEach(function (col) {
+    const items = tasks.filter(function (t) { return t.status === col.key; }); %>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-header <%= col.header %> d-flex justify-content-between">
+                <span><%= col.title %></span>
+                <span class="badge bg-light text-dark"><%= items.length %></span>
+            </div>
+            <div class="card-body bg-light">
+                <% if (items.length === 0) { %>
+                    <p class="text-muted text-center mb-0">Kosong</p>
+                <% } %>
+                <% items.forEach(function (t) { %>
+                    <div class="card mb-2 shadow-sm">
+                        <div class="card-body p-2">
+                            <a href="/tasks/<%= t.id %>" class="fw-bold text-decoration-none"><%= t.title %></a>
+                            <div class="small text-muted"><%= t.project_name %></div>
+                            <div class="small">👤 <%= t.assignee_name || 'Belum ada PIC' %></div>
+                            <div class="small">📅 <%= t.deadline %>
+                                <% if (Number(t.is_overdue) === 1) { %><span class="badge bg-danger">Terlambat</span><% } %>
+                            </div>
+                            <div class="small">💬 <%= t.comment_count %> komentar</div>
+                            <% if (user.role === 'member' && t.assignee_id === user.id && t.status !== 'done') { %>
+                                <form action="/tasks/<%= t.id %>/status" method="POST" class="mt-2">
+                                    <input type="hidden" name="status" value="<%= t.status === 'todo' ? 'in_progress' : 'done' %>">
+                                    <input type="hidden" name="from" value="<%= from %>">
+                                    <button type="submit" class="btn btn-sm w-100 <%= t.status === 'todo' ? 'btn-warning' : 'btn-success' %>">
+                                        <%= t.status === 'todo' ? '▶ Mulai Kerjakan' : '✔ Tandai Selesai' %>
+                                    </button>
+                                </form>
+                            <% } %>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+    </div>
+<% }) %>
+</div>
