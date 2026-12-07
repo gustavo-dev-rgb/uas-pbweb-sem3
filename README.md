@@ -52,7 +52,7 @@ server.js               — entry point
   status ENUM todo/in_progress/done, assignee_id → users **ON DELETE SET NULL**)
 - `comments` (id, task_id → tasks **CASCADE**, user_id → users **CASCADE**, content)
 
-## Aturan bisnis penting
+## Aturan langkah proses
 
 - Status tugas hanya boleh maju satu langkah: `todo → in_progress → done`.
 - Anggota hanya bisa melihat/mengubah tugas yang ditugaskan kepadanya (dicek di
@@ -60,34 +60,3 @@ server.js               — entry point
 - Registrasi selalu membuat akun `member`; field `role` dari klien ditolak Joi.
 - Semua query memakai parameterized query (`?`), tidak ada penyambungan string SQL.
 
-## Yang sudah selesai (coding)
-
-- [x] Migrasi skema + seed akun contoh
-- [x] Autentikasi (register, login dengan bcrypt, logout, session)
-- [x] RBAC dua peran, dicek di middleware + service (bukan cuma UI)
-- [x] Validasi Joi di semua endpoint yang menerima data
-- [x] Error handler terpusat (JSON untuk API, alert untuk browser)
-- [x] CRUD proyek dan tugas, komentar per tugas
-- [x] Papan kanban (todo/in_progress/done) dengan progress bar per proyek
-- [x] ON DELETE CASCADE dan SET NULL, sudah diuji manual
-
-## Yang masih perlu dikerjakan (laporan / dokumentasi)
-
-- [ ] ERD — screenshot dari DBeaver, tab Diagram pada database `mini_trello`
-      (sudah ada di capture, tinggal disalin ke dokumen laporan)
-- [ ] Use case diagram untuk 2 aktor (PM, Anggota)
-- [ ] Narasi laporan: tujuan, rancangan sistem, pembagian kerja tim, kesimpulan
-- [ ] Tabel pengujian (mengikuti format screenshot yang sudah dikumpulkan selama
-      coding — ada 13 capture siap pakai, minta Yash untuk daftarnya)
-- [ ] Siapkan slide/bahan untuk sesi wawancara (siapa yang jelaskan bagian mana)
-
-## Belum diimplementasikan (di luar cakupan versi ini, sebut di laporan sebagai
-
-batasan sistem bila ditanya)
-
-- Tidak ada upload file/lampiran pada tugas
-- Tidak ada notifikasi (email/in-app) saat tugas ditugaskan atau deadline dekat
-- Tidak ada fitur edit/hapus komentar maupun edit tugas setelah dibuat
-- Tidak ada drag-and-drop pada papan kanban (status diubah lewat tombol)
-- Tidak ada halaman admin untuk menghapus/mengelola akun user (dilakukan manual
-  lewat DBeaver bila diperlukan untuk demo SET NULL)
