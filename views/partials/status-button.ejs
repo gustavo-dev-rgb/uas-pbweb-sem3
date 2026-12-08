@@ -1,0 +1,18 @@
+<%
+  const NEXT = {
+    todo: { status: 'in_progress', label: 'Mulai kerjakan', style: 'primary' },
+    in_progress: { status: 'done', label: 'Tandai selesai', style: 'success' }
+  };
+  const nextStep = NEXT[task.status];
+  const canChange = locals.user
+    && locals.user.role === 'member'
+    && task.assignee_id === locals.user.id
+    && nextStep;
+%>
+<% if (canChange) { %>
+  <form action="/tasks/<%= task.id %>/status" method="POST" class="d-inline">
+    <input type="hidden" name="status" value="<%= nextStep.status %>">
+    <input type="hidden" name="from" value="<%= from %>">
+    <button type="submit" class="btn btn-<%= nextStep.style %> btn-sm"><%= nextStep.label %></button>
+  </form>
+<% } %>

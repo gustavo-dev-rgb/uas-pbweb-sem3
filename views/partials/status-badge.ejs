@@ -1,0 +1,12 @@
+<%
+  const STATUS = {
+    todo: ['secondary', 'Belum dimulai'],
+    in_progress: ['warning', 'Sedang dikerjakan'],
+    done: ['success', 'Selesai']
+  };
+  const [badgeColor, badgeLabel] = STATUS[status] || ['secondary', status];
+%>
+<span class="badge text-bg-<%= badgeColor %>"><%= badgeLabel %></span>
+<% if (locals.overdue && status !== 'done') { %>
+  <span class="badge text-bg-danger">Terlambat</span>
+<% } %>
